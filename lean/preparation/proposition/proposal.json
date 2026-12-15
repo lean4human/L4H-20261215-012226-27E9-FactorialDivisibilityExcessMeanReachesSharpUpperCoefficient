@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix an integer $k\\ge 2$.",
+      "id": "fixed-k",
+      "lean_fragment": "∀ k : ℕ, 2 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfying $a_1!\\cdots a_k!\\mid n!$",
+      "id": "factorial-divisibility",
+      "lean_fragment": "(Finset.prod Finset.univ (fun i => Nat.factorial (a i))) ∣ Nat.factorial n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $g_k(n)$ be the maximum of $a_1+\\cdots+a_k-n$",
+      "id": "maximum-excess",
+      "lean_fragment": "  let g : ℕ → ℝ := fun n =>\n    ((sSup {v : ℕ | ∃ a : Fin k → ℕ,\n      (Finset.prod Finset.univ (fun i => Nat.factorial (a i))) ∣ Nat.factorial n ∧\n        v = Finset.sum Finset.univ a - n} : ℕ) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "over positive integers $a_1,\\ldots,a_k$",
+      "id": "positive-and-zero-indices",
+      "lean_fragment": "∃ a : Fin k → ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $c_k$ be the infimum of real numbers $C$ for which $g_k(n)<C\\log n$ holds for all sufficiently large $n$.",
+      "id": "sharp-eventual-coefficient",
+      "lean_fragment": "  ∃ c : ℝ,\n    IsGLB {C : ℝ | Filter.Eventually (fun n : ℕ =>\n      g n < C * Real.log (n : ℝ)) Filter.atTop} c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed $k$ as above, does the following limit hold as the positive integer $x$ tends to infinity?\n$$\\lim_{x\\to\\infty}\\frac{\\displaystyle\\sum_{n=1}^{x}g_k(n)}{x\\log x}=c_k.$$",
+      "id": "normalized-average-limit",
+      "lean_fragment": "    Filter.Tendsto\n      (fun x : ℕ => Finset.sum (Finset.Icc 1 x) g /\n        ((x : ℝ) * Real.log (x : ℝ))) Filter.atTop (nhds c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ff1e8f52696c190c49793107bf6042275ab6625d",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement defines the maximal feasible excess, characterizes the sharp coefficient as a greatest lower bound, and asks for convergence of the normalized sum to that same coefficient.",
+      "credit": "Paul Erdős and Ronald Graham asked the question on printed page 77 of their 1980 monograph. Eric Li gives explicit bounds on the normalized sum in Corollary 1.3 of arXiv:2606.23661v2.",
+      "motivation": "For each fixed number of factorials, ask whether the normalized average excess reaches the best coefficient in an eventual pointwise logarithmic bound.",
+      "statement": "For every fixed $k$ as above, does the following limit hold as the positive integer $x$ tends to infinity?\n$$\\lim_{x\\to\\infty}\\frac{\\displaystyle\\sum_{n=1}^{x}g_k(n)}{x\\log x}=c_k.$$",
+      "title": "Erdős Problem 400: Mean factorial divisibility excess at the sharp asymptotic bound"
+    },
+    "zh": {
+      "contribution": "形式化定义可达到的最大超额，用下确界刻画最佳系数，并以同一系数陈述归一化和的极限。",
+      "credit": "保罗·埃尔德什与罗纳德·格雷厄姆在 1980 年专著印本第 77 页提出此问。Eric Li 在 arXiv:2606.23661v2 推论 1.3 给出归一化和的显式上下界。",
+      "motivation": "固定阶乘因子的个数，问阶乘整除超额的归一化平均是否达到最终逐点对数上界的最佳系数。",
+      "statement": "对上述每个固定的 $k$，当正整数 $x$ 趋于无穷时，以下极限是否成立？\n$$\\lim_{x\\to\\infty}\\frac{\\displaystyle\\sum_{n=1}^{x}g_k(n)}{x\\log x}=c_k.$$",
+      "title": "Erdős 第 400 题的阶乘整除超额平均极限与最佳渐近上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-012226-27E9-FactorialDivisibilityExcessMeanReachesSharpUpperCoefficient",
+  "review_scope": {
+    "boundary_cases": "n=1 时 gₖ(1)=k−1。x=0、1 属有限前缀，x≥2 时分母正。最终严格不等式的系数下确界允许端点未取到。",
+    "correspondence": {
+      "conclusion": "从 n=1 到 x 的 gₖ(n) 之和除以 x log x，所得实数列趋于由该 k 确定的 cₖ。",
+      "correspondence": "冻结稿第 5 至 6、14、32 至 33、37 行对应 Lean 第 4 至 14 行。零分量补 1 保持阶乘积并弱增超额。IsGLB 与 atTop 刻画最佳最终上界。Icc 1 x 和 Tendsto 刻画和式及极限。",
+      "definitions": "gₖ(n) 是满足阶乘积整除的 k 元组最大超额。cₖ 是最终严格逐点对数上界实系数集合的下确界。",
+      "hypotheses": "每个固定整数 k≥2，逐个正整数 n 定义超额。取正整数 x 趋于无穷，并使用自然对数。",
+      "reviewer": "site-review-7QqkLdR-DE2Pf7iZC9lXtdSuF8RTfCEVeSaQ_6o7AB4",
+      "scope": "按印本的渐近语境使用逐点最终上界。印本紧接的密度一表述用同一个 cₖ。全域 n≥2 的逐点最优系数是可能不同的量。",
+      "source_statement": "ErGr80 印本第 77 页下半段（PDF 第 73 页），从 “For a fixed k” 的定义到 “Can one show that” 后陈列的求和极限。"
+    },
+    "dependencies": "语义依据为自然数阶乘、有限乘积与求和、实数对数和次序、最终性及实数列极限。辅助比对用固定索引、固定 Formal Conjectures 声明和 Li v2 定理 1.2 及推论 1.3。",
+    "domains": "k、n、x 在 Lean 中为自然数，k≥2。和式只取 1≤n≤x。正整数分量和零起自然数分量的最大超额相同。g 和 c 在极限中取实值。",
+    "nonvacuity": "可行元组 (n,1,…,1) 给出正超额。每个分量至多为 n，所以最大值达到。最终系数集合非空且下有界。",
+    "preparer": "site-publication-ff1e8f52696c190c49793107bf6042275ab6625d",
+    "reviewer": "site-review-7QqkLdR-DE2Pf7iZC9lXtdSuF8RTfCEVeSaQ_6o7AB4",
+    "source_sha256": "5da723be28d32ba041828b4189aa5122e1881e6e9a315e1897aa2ab00d8f728d",
+    "target_digest": "14adde8863ebd483a906a9d45ebc38f1d674bd494d2eb94889bd711962009bf5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald Graham"
+    ],
+    "locator": "Printed page 77, lower half, the summatory limit after “Can one show that”.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham posed the question. Eric Li proved explicit lower and upper bounds for the normalized sum.",
+    "revision": "ff1e8f52696c190c49793107bf6042275ab6625d",
+    "sha256": "5da723be28d32ba041828b4189aa5122e1881e6e9a315e1897aa2ab00d8f728d"
+  },
+  "source_digest": "5da723be28d32ba041828b4189aa5122e1881e6e9a315e1897aa2ab00d8f728d",
+  "sources": {
+    "README.md": {
+      "sha256": "5da723be28d32ba041828b4189aa5122e1881e6e9a315e1897aa2ab00d8f728d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ k : ℕ, 2 ≤ k →\n  let g : ℕ → ℝ := fun n =>\n    ((sSup {v : ℕ | ∃ a : Fin k → ℕ,\n      (Finset.prod Finset.univ (fun i => Nat.factorial (a i))) ∣ Nat.factorial n ∧\n        v = Finset.sum Finset.univ a - n} : ℕ) : ℝ)\n  ∃ c : ℝ,\n    IsGLB {C : ℝ | Filter.Eventually (fun n : ℕ =>\n      g n < C * Real.log (n : ℝ)) Filter.atTop} c ∧\n    Filter.Tendsto\n      (fun x : ℕ => Finset.sum (Finset.Icc 1 x) g /\n        ((x : ℝ) * Real.log (x : ℝ))) Filter.atTop (nhds c)\n)\n",
+    "state": "preparing",
+    "target_digest": "14adde8863ebd483a906a9d45ebc38f1d674bd494d2eb94889bd711962009bf5"
+  },
+  "target_id": "proposition"
+}
